@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dot Art How-To</title>
+<style>
+  :root {
+    --bg: #f6f5f1;
+    --surface: #ffffff;
+    --text: #1c1c1e;
+    --muted: #5d5d63;
+    --line: #dddbd4;
+    --accent: #00796b;
+    --accent-soft: #e0f0ed;
+    --warn-soft: #fff3e0;
+    --warn: #b45309;
+    --code: #efede7;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #18191b; --surface: #222326; --text: #ececee; --muted: #a3a3aa; --line: #34353a;
+      --accent: #3cc4ae; --accent-soft: #173a35; --warn-soft: #3a2a12; --warn: #f0a24a; --code: #2c2d31;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #18191b; --surface: #222326; --text: #ececee; --muted: #a3a3aa; --line: #34353a;
+    --accent: #3cc4ae; --accent-soft: #173a35; --warn-soft: #3a2a12; --warn: #f0a24a; --code: #2c2d31;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  .page { max-width: 980px; margin: 0 auto; padding: 0 20px 64px; }
+  header { padding: 48px 0 24px; border-bottom: 1px solid var(--line); }
+  header p.kicker { margin: 0 0 6px; color: var(--accent); font-weight: 600; letter-spacing: .04em; text-transform: uppercase; font-size: 13px; }
+  h1 { margin: 0 0 12px; font-size: clamp(30px, 5vw, 42px); line-height: 1.15; }
+  header p.lead { margin: 0; color: var(--muted); font-size: 18px; max-width: 46em; }
+  nav.toc { margin: 24px 0 8px; display: flex; flex-wrap: wrap; gap: 8px; }
+  nav.toc a { text-decoration: none; color: var(--text); background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; font-size: 14px; }
+  nav.toc a:hover { border-color: var(--accent); }
+  section { padding-top: 40px; }
+  h2 { font-size: 26px; margin: 0 0 12px; display: flex; align-items: baseline; gap: 10px; }
+  h2 .number { color: var(--accent); font-variant-numeric: tabular-nums; }
+  h3 { font-size: 18px; margin: 28px 0 8px; }
+  p, li { max-width: 46em; }
+  ol.steps { padding-left: 1.3em; }
+  ol.steps > li { margin-bottom: 10px; }
+  figure { margin: 18px 0 26px; }
+  figure img { display: block; width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); }
+  figure.narrow img { max-width: 380px; }
+  figcaption { color: var(--muted); font-size: 14px; margin-top: 8px; }
+  .ui { font-weight: 600; }
+  code { background: var(--code); border-radius: 4px; padding: 1px 5px; font-size: .92em; }
+  .note { background: var(--accent-soft); border-left: 4px solid var(--accent); border-radius: 6px; padding: 12px 16px; margin: 16px 0; }
+  .warn { background: var(--warn-soft); border-left: 4px solid var(--warn); border-radius: 6px; padding: 12px 16px; margin: 16px 0; }
+  .note p, .warn p { margin: 0; }
+  .table-wrap { overflow-x: auto; margin: 12px 0 20px; }
+  table { border-collapse: collapse; width: 100%; min-width: 560px; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; font-size: 15px; }
+  th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { background: var(--code); font-weight: 600; }
+  tr:last-child td { border-bottom: 0; }
+  .two { display: grid; grid-template-columns: minmax(0, 380px) minmax(0, 1fr); gap: 24px; align-items: start; }
+  @media (max-width: 720px) { .two { grid-template-columns: 1fr; } }
+  dl.trouble dt { font-weight: 600; margin-top: 18px; }
+  dl.trouble dd { margin: 4px 0 0; max-width: 46em; }
+  footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
+</style>
+</head>
+<body>
+<div class="page">
+
+<header>
+  <p class="kicker">How-to guide · Dot Art 1.0.0 · OrcaSlicer 2.5</p>
+  <h1>Print a picture as big filament dots</h1>
+  <p class="lead">Dot Art turns a picture into a halftone: blobs of a second filament on a printed base, where the blob size carries the tone. This guide takes you from installing the plugin to your first print on a Bambu Lab X1 Carbon with an AMS.</p>
+  <nav class="toc" aria-label="Contents">
+    <a href="#install">1. Install</a>
+    <a href="#tab">2. Find the tab</a>
+    <a href="#first-use">3. First print</a>
+    <a href="#settings">4. Key settings</a>
+    <a href="#tips">5. Printing tips</a>
+    <a href="#trouble">6. Troubleshooting</a>
+  </nav>
+</header>
+
+<section id="install">
+  <h2><span class="number">1</span> Install, subscribe and activate</h2>
+  <p>Dot Art runs inside OrcaSlicer 2.5 and needs nothing else installed.</p>
+  <ol class="steps">
+    <li>Open OrcaSlicer and go to the home page (the house icon at the left of the tab bar).</li>
+    <li>Open <span class="ui">OrcaCloud</span> and sign in to your Orca Cloud account.</li>
+    <li>Search for <span class="ui">Dot Art</span>, open its page and press <span class="ui">Subscribe</span>. OrcaSlicer downloads the plugins your account subscribes to.</li>
+    <li>Open the <span class="ui">Plugins</span> dialog, find Dot Art and switch it on. Dot Art asks for no extra permissions.</li>
+    <li>If the tab does not show up right away, restart OrcaSlicer.</li>
+  </ol>
+  <div class="note"><p>Dot Art adds two things: the <span class="ui">Dot Art</span> tab, where you design the picture, and a slicing step called <span class="ui">Dot Art G-code</span>, which places the blobs when you slice. You'll use both.</p></div>
+</section>
+
+<section id="tab">
+  <h2><span class="number">2</span> Where the tab is</h2>
+  <p>Once the plugin is active, <span class="ui">Dot Art</span> appears in the main tab bar, after Prepare, Preview, Device, Project and Calibration.</p>
+  <figure>
+    <img src="tab-strip.png" alt="OrcaSlicer's tab bar with the Dot Art tab selected after Calibration" width="893" height="71">
+    <figcaption>The Dot Art tab in OrcaSlicer 2.5.2.</figcaption>
+  </figure>
+  <p>The tab has four columns. From left to right: settings, the picture, a preview of the planned blobs, and a checklist with the save button.</p>
+  <figure>
+    <img src="tab-empty.png" alt="The empty Dot Art tab: settings on the left, an empty picture box, an empty preview and the Before you slice checklist" width="1586" height="993" loading="lazy">
+    <figcaption>The tab before a picture is chosen. The checklist on the right reads your printer and filament settings.</figcaption>
+  </figure>
+</section>
+
+<section id="first-use">
+  <h2><span class="number">3</span> Your first print, step by step</h2>
+
+  <h3>Step 1: Set up the printer and two filaments</h3>
+  <p>On the <span class="ui">Prepare</span> tab, choose the Bambu Lab X1 Carbon with the <span class="ui">0.4 mm</span> nozzle. Add a second filament, so you have one for the base and one for the dots. A light base with dark dots gives the strongest picture, for example white and black PLA.</p>
+
+  <h3>Step 2: Choose a picture</h3>
+  <p>Open the <span class="ui">Dot Art</span> tab and press <span class="ui">Choose a picture</span>. Drag the picture to move it inside the frame, and scroll to zoom. Pick a picture with a clear subject and strong light and shadow. Fine detail is lost at this dot size.</p>
+  <figure>
+    <img src="tab-picture.png" alt="The Dot Art tab with a shaded ball picture loaded and its halftone preview of black dots on white" width="1586" height="993" loading="lazy">
+    <figcaption>The plugin's sample picture, a shaded ball, at the default 100 mm with 3 mm blobs at 3.2 mm spacing. The preview uses your filament colors. Below it the tab estimates the dot count, the dot layer's time and the filament it uses.</figcaption>
+  </figure>
+
+  <h3>Step 3: Choose the shape and size</h3>
+  <p>Under <span class="ui">Size</span>, pick a frame shape: square, circle, rectangle, oval, rounded rectangle or hexagon. The base is made in the same shape, and only blobs inside the frame are kept. Then set the art size. <span class="ui">Base margin</span> adds a plain border around the art, and <span class="ui">Base layers</span> sets how thick the base is.</p>
+  <figure>
+    <img src="shape-circle.png" alt="The Dot Art tab with the Circle shape selected; the preview shows the dots inside a round frame" width="1586" height="922" loading="lazy">
+    <figcaption>The same picture with the Circle shape. The size field changes to Art diameter.</figcaption>
+  </figure>
+
+  <h3>Step 4: Check the list</h3>
+  <p>The <span class="ui">Before you slice</span> list on the right shows what is still missing. All of its points should be green before you slice. The last one, <span class="ui">Select the slicing step</span>, is done in Step 6.</p>
+
+  <h3>Step 5: Save the job and add the base</h3>
+  <p>Press <span class="ui">Save job and add base to plate</span>. Dot Art saves your settings and the picture, and puts a flat base on the plate with each filament already assigned. You'll find it on the <span class="ui">Prepare</span> tab.</p>
+  <figure>
+    <img src="base-on-plate.png" alt="The Prepare tab with the Dot Art base, a 106 by 106 by 1.2 mm plate, in the middle of the bed" width="1586" height="993" loading="lazy">
+    <figcaption>The base on the plate: 106 × 106 × 1.2 mm for a 100 mm picture with a 3 mm margin. It is plain until you slice.</figcaption>
+  </figure>
+  <div class="warn"><p>If you change any setting in the tab later, press the save button again before slicing. The slice uses the last saved job.</p></div>
+
+  <h3>Step 6: Turn on the prime tower and the slicing step</h3>
+  <ol class="steps">
+    <li>In the process settings, open <span class="ui">Multimaterial</span> and turn on <span class="ui">Prime tower</span>. Without it, the first blobs print in the previous filament's color.</li>
+    <li>In the process settings, open <span class="ui">Others</span> and find <span class="ui">Slicing Pipeline Plugin</span>. It is an advanced setting, so switch the settings view to Advanced if you don't see it. Press <span class="ui">Add plugin</span> and choose <span class="ui">Dot Art G-code</span>.</li>
+    <li>Save the process preset, so the setting stays. Prints that are not a Dot Art base are left unchanged, so you can leave it on.</li>
+  </ol>
+
+  <h3>Step 7: Slice and check the preview</h3>
+  <p>Press <span class="ui">Slice plate</span>. While slicing, the Dot Art step finds the base's top layer and replaces it with blobs. The preview then shows the blobs on the base. Each blob is drawn as a small diamond there, but it prints as a round dome.</p>
+  <p>Back on the Dot Art tab, press <span class="ui">Check last slice</span> to see what the step did, with the blob layer's time and filament. OrcaSlicer's own totals still count the plain top layer, so use the tab's numbers for the dots.</p>
+
+  <h3>Step 8: Print</h3>
+  <p>Send the plate to the printer from OrcaSlicer with <span class="ui">Print plate</span>, as with any other print.</p>
+</section>
+
+<section id="settings">
+  <h2><span class="number">4</span> The key settings</h2>
+  <div class="two">
+    <figure class="narrow">
+      <img src="settings-more.png" alt="The Blobs, Nozzle and Tone sections of the Dot Art tab, opened" width="370" height="929" loading="lazy">
+      <figcaption>Blobs, plus the Nozzle and Tone sections opened.</figcaption>
+    </figure>
+    <div>
+      <h3>Blobs</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Setting</th><th>What it does</th></tr></thead>
+          <tbody>
+            <tr><td>Spacing</td><td>Distance between blob centers. Smaller spacing means more dots and more detail. Below the largest blob's width, the darkest blobs merge. The tab gives the lowest value it allows.</td></tr>
+            <tr><td>Smallest blob</td><td>The size of the palest dots.</td></tr>
+            <tr><td>Largest blob</td><td>The size of the darkest dots, up to 8 mm.</td></tr>
+            <tr><td>Skip tones below</td><td>Tones lighter than this get no dot at all, so highlights stay clean.</td></tr>
+            <tr><td>Dark tone extra</td><td>Extra filament in dark areas, for a deeper black.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3>Nozzle</h3>
+      <p><span class="ui">Lowest height over base</span> and <span class="ui">Dome height</span> set where the nozzle holds over each blob. <span class="ui">Blob flow</span> is how fast filament comes out, and <span class="ui">Hold after blob</span> is a short pause before the nozzle moves on. <span class="ui">Retraction</span> and <span class="ui">Z lift</span> act after every blob. Retraction starts from your printer preset.</p>
+      <h3>Tone</h3>
+      <p><span class="ui">Auto tone</span> stretches and sharpens the picture first, and is on by default. <span class="ui">Invert</span> makes a negative. <span class="ui">Contrast</span> and <span class="ui">Gamma</span> reshape the tones: gamma below 1 lightens the picture, above 1 darkens it.</p>
+    </div>
+  </div>
+  <div class="note"><p>The defaults are 3 mm blobs at 3.2 mm spacing, which have been printed. Spacing below about 3 mm has not been print-tested yet, so try it on a small picture first.</p></div>
+</section>
+
+<section id="tips">
+  <h2><span class="number">5</span> Printing tips: X1 Carbon, AMS, Cool Plate SuperTack</h2>
+  <ul>
+    <li><strong>Filaments in the AMS.</strong> Load the base filament and the dot filament in two AMS slots, and match them to the Base and Dots choices at the top of the tab.</li>
+    <li><strong>Plate.</strong> Choose <span class="ui">Bambu Cool Plate (SuperTack)</span> as the plate type in OrcaSlicer so it matches the plate on the printer.</li>
+    <li><strong>Prime tower on.</strong> The tower purges the base color before the first blobs. With it off, the smallest dots can come out pale or in the base color.</li>
+    <li><strong>Start small.</strong> A first test of about 60 mm shows your blob sizes and strings quickly. The tab's time estimate updates as you change the size.</li>
+    <li><strong>Send from OrcaSlicer.</strong> Slice and send with Print plate, so the blobs made by the slicing step go to the printer.</li>
+  </ul>
+  <h3>Strings between dots</h3>
+  <p>Thin strings between the blobs usually mean the filament's retraction or temperature needs adjusting. Each blob ends with a retraction and a lift, so this is where to start:</p>
+  <ol class="steps">
+    <li>Raise <span class="ui">Retraction</span> in the tab's Nozzle section a little at a time, for example in 0.2 mm steps.</li>
+    <li>Try a slightly lower nozzle temperature in the filament preset.</li>
+    <li>Make sure the dot filament is dry. Damp filament strings more.</li>
+  </ol>
+  <p>Remove any remaining strings after printing, once the print has cooled.</p>
+</section>
+
+<section id="trouble">
+  <h2><span class="number">6</span> Troubleshooting</h2>
+  <dl class="trouble">
+    <dt>The top of the base prints solid, with no dots.</dt>
+    <dd>The slicing step did not run. Check that <span class="ui">Slicing Pipeline Plugin</span> includes <span class="ui">Dot Art G-code</span> in the process preset you are using, then slice again. After updating the plugin, open the tab and save the job again.</dd>
+
+    <dt>The first dots are pale or the wrong color.</dt>
+    <dd>Turn on the prime tower in the process settings, under Multimaterial.</dd>
+
+    <dt>The tab says to add a second filament.</dt>
+    <dd>Dot Art needs two filaments in the project. Add one in the filament list on the Prepare tab and choose it as Dots.</dd>
+
+    <dt>The checklist asks for a 0.4 mm nozzle.</dt>
+    <dd>The blob sizes and flows are tuned for a 0.4 mm nozzle. Choose the 0.4 mm printer preset.</dd>
+
+    <dt>The base on the plate has the old size.</dt>
+    <dd>Delete the base from the plate and press <span class="ui">Save job and add base to plate</span> again.</dd>
+
+    <dt>OrcaSlicer's time and weight look too low.</dt>
+    <dd>They count the plain top layer. The Dot Art tab shows the blob layer's real time and filament.</dd>
+
+    <dt>The preview shows diamonds, not round dots.</dt>
+    <dd>That is how the preview draws a blob. It prints as a round dome.</dd>
+
+    <dt>The Dot Art tab is missing.</dt>
+    <dd>Check that Dot Art is switched on in the Plugins dialog, then restart OrcaSlicer.</dd>
+  </dl>
+</section>
+
+<footer>
+  Dot Art 1.0.0 for OrcaSlicer 2.5. Screenshots taken in OrcaSlicer 2.5.2 with the plugin's own sample picture.
+</footer>
+
+</div>
+</body>
+</html>
