@@ -1,3 +1,5 @@
+<p align="center"><img src="branding/logo-320.png" width="96" alt="Dot Art logo"></p>
+
 # Dot Art
 
 Turn an uploaded picture into a printed halftone: a grid of dots whose size carries the tone, like newspaper print, in a second color on a base.
